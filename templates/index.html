@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDW Police Calls Monitor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏰</span>
+        <div class="logo-text">
+          <span class="logo-title">WDW Calls Monitor</span>
+          <span class="logo-sub">Walt Disney World Area — Police &amp; Fire Calls for Service</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge badge-live" id="live-badge">● LIVE</span>
+        <span class="last-update" id="last-update-label">Loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== DISCLAIMER ===================== -->
+  <div class="disclaimer">
+    <strong>Public Record Data</strong> — Calls sourced from the Orange County Sheriff's Office (OCSO)
+    public Calls for Service feed under Florida Statute §119.07. Not affiliated with Disney, OCSO, or any
+    law-enforcement agency. Dispatch entries do <em>not</em> imply a crime occurred; call types may change
+    as an incident develops.
+  </div>
+
+  <!-- ===================== STATS BAR ===================== -->
+  <section class="stats-bar" id="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-today">—</div>
+      <div class="stat-label">Calls Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-week">—</div>
+      <div class="stat-label">Last 7 Days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">—</div>
+      <div class="stat-label">All Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-top-type">—</div>
+      <div class="stat-label">Top Call Type (7d)</div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-layout">
+
+    <!-- ---- Filters ---- -->
+    <aside class="sidebar">
+      <div class="filter-panel">
+        <h3 class="filter-title">Filters</h3>
+
+        <label class="filter-label" for="filter-date">Date</label>
+        <input class="filter-input" type="date" id="filter-date" />
+
+        <label class="filter-label" for="filter-type">Call Type</label>
+        <input class="filter-input" type="text" id="filter-type" placeholder="e.g. FIRE, BATTERY…" />
+
+        <label class="filter-label" for="filter-agency">Agency</label>
+        <select class="filter-input" id="filter-agency">
+          <option value="">All</option>
+          <option value="OCSO">OCSO</option>
+          <option value="FHP">FHP</option>
+          <option value="CFTOD">CFTOD</option>
+        </select>
+
+        <button class="btn-apply" id="btn-apply-filters">Apply</button>
+        <button class="btn-clear" id="btn-clear-filters">Clear</button>
+      </div>
+
+      <div class="top-types-panel" id="top-types-panel">
+        <h3 class="filter-title">Top Types (7d)</h3>
+        <ul class="top-type-list" id="top-type-list">
+          <li class="loading-row">Loading…</li>
+        </ul>
+      </div>
+
+      <div class="scraper-status-panel" id="scraper-status-panel">
+        <h3 class="filter-title">Scraper Status</h3>
+        <div id="status-content" class="status-content">Loading…</div>
+        <button class="btn-refresh" id="btn-manual-scrape">↺ Refresh Now</button>
+      </div>
+    </aside>
+
+    <!-- ---- Feed ---- -->
+    <section class="feed-section">
+      <div class="feed-header">
+        <h2 class="feed-title" id="feed-title">Today's Calls</h2>
+        <span class="feed-count" id="feed-count"></span>
+      </div>
+
+      <!-- Date pagination shortcut -->
+      <div class="date-nav" id="date-nav">
+        <button class="date-btn" id="btn-prev-day">◀ Prev Day</button>
+        <span class="date-current" id="date-current-label"></span>
+        <button class="date-btn" id="btn-next-day">Next Day ▶</button>
+      </div>
+
+      <div id="calls-container" class="calls-container">
+        <div class="loading-spinner">Loading calls…</div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <p>
+      Data: <a href="https://www.ocso.com" target="_blank" rel="noopener">Orange County Sheriff's Office</a>
+      &amp; <a href="https://fl511.com" target="_blank" rel="noopener">Florida 511 / FHP</a>
+      — Public records under Florida §119.07 &nbsp;|&nbsp;
+      Not affiliated with The Walt Disney Company or any law-enforcement agency
+    </p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
